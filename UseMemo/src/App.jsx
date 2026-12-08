@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState,useMemo } from 'react'
 
 const App = () => {
   const [number, setNumber] = useState(0);
@@ -9,7 +9,9 @@ const App = () => {
     color: dark?"white":"black",
   }
 
-  const doubleNumber = slowFunction(number);
+  const doubleNumber = useMemo(()=>{
+    return slowFunction(number);
+  },[number])
   return (
     <>
     <input value={number} type='number' onChange={(e)=>setNumber(e.target.value)}/>
